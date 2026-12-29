@@ -1,91 +1,48 @@
-# Muhammad Ibrahim
+<img src="sunrise.jpg" alt="Sunrise over flat fields near Darya Khan, Punjab, with a line of trees against the light">
 
-**Full-stack developer — Odoo ERP · PostgreSQL · Supabase · TypeScript**
-📍 Pakistan (UTC+5 — full overlap with EU, morning overlap with US East) · 🌍 **Open to remote, worldwide**
+# M Ibrahim Asim
 
-I build business software that has to be *correct*: double-entry ledgers, ERP
-customisation, and integrations that keep two systems in sync without ever
-losing or duplicating a record.
+**I build records that people can trust with their money.** I started with the farm. Now I'm building for construction sites too.
 
-Available for **remote roles and contract work** (W-8BEN, EoR-friendly — Deel, Remote.com).
+I'm the founder of Ghazali, and I work from Pakistan. The idea behind Ghazali is an old one: a khata, the farm's account book. What I care about is that nobody can quietly change it, lose it, or be shut out of reading it.
 
----
+## What I'm building
 
-## 📦 Open source
+### 🌾 [Ghazali](https://www.rizqagros.com/ghazali), the farm's ledger
 
-### [**odoo-shopify-connector**](https://github.com/asim98-aseem/odoo-shopify-connector) — run it yourself with `docker compose up`
+One record of everything a farm does: every rupee, every field, every hand. Its first farm is RizqAgros, 43 acres in the Thal at Darya Khan.
 
-Two-way Odoo 19 ↔ Shopify sync over the Admin **GraphQL** API. Built around the
-three things that actually break Shopify integrations in production, each with a
-test that fails if the guard is removed:
+- **Sealed:** a page can't be edited once it's written. A correction goes on a new page.
+- **Works offline:** an entry made in a field with no signal is kept on the phone and sent later.
+- **Saved once:** if a weak signal sends the same entry twice, the book keeps one.
+- **Plain words:** the accounts underneath are double-entry, and the farmer never has to see a debit or a credit.
 
-- **Shopify returns HTTP 200 for rejected writes** — the client raises on
-  `userErrors`, so a failed push can't be logged as a success.
-- **The rate limit is cost-based** — it reads `throttleStatus` and computes the
-  real backoff, `(1000−50)/100 = 9.5s`, rather than sleeping on a guess.
-- **Delivery is at-least-once** — every write path is idempotent, guarded by
-  database unique indexes rather than app-level check-then-create, because only
-  an index can arbitrate two workers racing the same retry.
+### 🏗️ [Claimyard](https://claimyard-calc.vercel.app), for contractors
 
-Plus HMAC-verified webhooks (constant-time compare, with a test that fails if
-someone swaps it for `==`), multi-store, multi-company, and CI that runs both an
-Odoo-free unit suite and full Odoo integration tests on a real PostgreSQL.
+A free calculator for one hard question: when the price of cement, steel and diesel moves, how much more, or less, is this month's bill worth? It follows the Pakistan Engineering Council formula and shows every step of the working.
 
-`19 integration tests` · `37 unit tests` · `MIT`
+### 🔁 [odoo-shopify-connector](https://github.com/RizqAgros/odoo-shopify-connector), open source
 
----
+Sends products from an Odoo business system to a Shopify store and brings the orders back. I built it around three ways these links fail in real use, and each guard has a test that breaks if you take it out.
 
-## What I've built
+`37 unit tests` · `19 integration tests` · `MIT`
 
-### 🛠 Jewellery ERP on Odoo 19
-A production ERP for a luxury jewellery manufacturer — 3 custom addons, **47 models**.
+## The small things
 
-- **Product & variant engine** — 70+ jewellery-specific fields on `product.template`; material
-  combinations resolve into native Odoo attributes, then into sellable variants with
-  auto-generated SKUs and QR codes.
-- **Shopify sync** — GraphQL Admin API (2026-01): pushes products, variants, 14+ metafields,
-  media, collections, SEO and tags; imports orders and customers.
-- **WhatsApp notifications** — Meta Cloud API, auto-firing on order confirmed, production
-  started/complete, and delivered.
-- **7 analytics dashboards** — catalogue, production, returns, repairs, metal pricing,
-  stage performance, inventory.
+Most people never notice these, and that's how it should be.
 
-`Odoo 19` `Python 3.12` `PostgreSQL 15` `GraphQL` `Docker Compose`
+- Claimyard writes **Rs 12,50,00,000**, the way people here read money, and not 125,000,000.
+- When you share a Claimyard result, your figures travel inside the link itself, in the part a browser never sends to a website. We see them only if you choose to attach them to feedback.
+- Shopify can answer "200 OK" to a change it has refused. The connector [reads the refusal](https://github.com/RizqAgros/odoo-shopify-connector/blob/main/tests/test_shopify_client.py) and says so.
+- When Shopify says slow down, the connector works out the wait, 9.5 seconds in its test, and doesn't guess.
+- One test exists only to stop someone ["simplifying" a safe comparison](https://github.com/RizqAgros/odoo-shopify-connector/blob/main/tests/test_shopify_signature.py) into an unsafe one.
 
-### 🌾 Offline-first farm ERP
-A field-operations and accounting platform for smallholder farms — **513 commits** and counting.
+## How I work
 
-- **Double-entry general ledger** that stays invisible to the user. Journals are append-only
-  and hash-chained, so a tampered row breaks the chain and the audit catches it.
-- **Row-level security per organisation**, enforced in PostgreSQL rather than in the app —
-  with the narrow ledger policies protected against being widened by later migrations.
-- **Offline-first as a guarantee, not a feature.** Every mutation goes through an outbox
-  carrying a `client_op_id`; every posting RPC has an idempotency guard, so a retry on a
-  patchy rural connection can never post the same transaction twice.
-- **CI as the acceptance environment** — every push replays the full migration history into
-  a fresh Postgres and runs the suite. No "works on my machine".
+I decide what gets built and how it should feel. AI agents write much of the code, to rules I set. A change is finished when something that didn't write it has checked it: a test, a fresh reviewer, or the live app itself.
 
-`React` `TypeScript` `Supabase` `PostgreSQL` `Vite` `Vitest` `Vercel` `GitHub Actions`
+## Say hello
 
-> These two are private client/commercial repos — happy to walk through the architecture,
-> the schema, or any of the code on a call.
+**ibrahimasimec@gmail.com**
 
----
-
-## Stack
-
-| | |
-|---|---|
-| **Languages** | Python · TypeScript · JavaScript · SQL (PL/pgSQL) |
-| **Backend** | Odoo · PostgreSQL · Supabase · Serverless functions · REST & GraphQL |
-| **Frontend** | React · Next.js · Vite · Tailwind · shadcn/ui |
-| **Data** | Schema design · migrations · row-level security · double-entry accounting |
-| **Integrations** | Shopify GraphQL Admin API · Meta WhatsApp Cloud API · webhooks |
-| **Infra** | Docker & Docker Compose · Vercel · GitHub Actions CI |
-
----
-
-## Get in touch
-
-- ✉️ **ibrahimasimec@gmail.com**
-- 💬 Open to: full-time remote · contract · Odoo implementation & integration work
+I'm open to remote and contract work where the records have to be right.
