@@ -17,7 +17,7 @@ One record of everything a farm does: every rupee, every field, every hand. Its 
 - **Saved once:** if a weak signal sends the same entry twice, the book keeps one.
 - **Plain words:** the accounts underneath are double-entry, and the farmer never has to see a debit or a credit.
 
-### 🏗️ [Claimyard](https://claimyard-calc.vercel.app), for contractors
+### 🏗️ [Claimyard](https://claimyard.vercel.app/), for contractors
 
 A free calculator for one hard question: when the price of cement, steel and diesel moves, how much more, or less, is this month's bill worth? It follows the Pakistan Engineering Council formula and shows every step of the working.
 
